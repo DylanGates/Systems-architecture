@@ -1,65 +1,128 @@
-import Image from "next/image";
+import Link from "next/link"
+import { Layers, ArrowRight, Cog, Zap } from "lucide-react"
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      <div className="max-w-4xl mx-auto px-6 py-20">
+        {/* Hero */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-800/50 rounded-full text-sm text-slate-400 mb-6">
+            <Layers className="w-4 h-4" />
+            Next.js 15 App Router Demo
+          </div>
+          <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+            Nexus Cart
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-xl text-slate-400 max-w-2xl mx-auto">
+            Two state management approaches in Next.js 15. See how Redux Toolkit 
+            and Zustand handle the same cart functionality differently.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Comparison Cards */}
+        <div className="grid md:grid-cols-2 gap-6 mb-12">
+          {/* Redux */}
+          <Link href="/checkout-redux" className="group block">
+            <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-8 hover:border-orange-500/50 transition-all h-full">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-14 h-14 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                  <Cog className="w-8 h-8 text-orange-400" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold">Redux Toolkit</h2>
+                  <p className="text-slate-400 text-sm">Version A</p>
+                </div>
+              </div>
+              <p className="text-slate-400 mb-6">
+                Enterprise-grade state management with actions, reducers, and middleware.
+                The Assembly Line pattern for predictable state updates.
+              </p>
+              <ul className="space-y-2 text-sm text-slate-500 mb-6">
+                <li>• ReduxProvider wrapper required</li>
+                <li>• Actions & Reducers pattern</li>
+                <li>• Middleware for async logic</li>
+                <li>• DevTools integration</li>
+              </ul>
+              <div className="flex items-center gap-2 text-orange-400 font-medium group-hover:gap-3 transition-all">
+                Try Redux Checkout
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </div>
+          </Link>
+
+          {/* Zustand */}
+          <Link href="/checkout-zustand" className="group block">
+            <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-8 hover:border-emerald-500/50 transition-all h-full">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-14 h-14 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+                  <Zap className="w-8 h-8 text-emerald-400" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold">Zustand</h2>
+                  <p className="text-slate-400 text-sm">Version B</p>
+                </div>
+              </div>
+              <p className="text-slate-400 mb-6">
+                Minimal, hook-based state management with zero boilerplate.
+                The Chalkboard pattern for direct, fast mutations.
+              </p>
+              <ul className="space-y-2 text-sm text-slate-500 mb-6">
+                <li>• No provider needed</li>
+                <li>• Direct store mutations</li>
+                <li>• Server Actions integration</li>
+                <li>• Smaller bundle size</li>
+              </ul>
+              <div className="flex items-center gap-2 text-emerald-400 font-medium group-hover:gap-3 transition-all">
+                Try Zustand Checkout
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </div>
+          </Link>
         </div>
-      </main>
+
+        {/* Architecture Summary */}
+        <div className="bg-slate-800/30 border border-slate-700 rounded-xl p-6">
+          <h3 className="font-semibold mb-4 flex items-center gap-2">
+            <Layers className="w-5 h-5 text-slate-400" />
+            Architecture Overview
+          </h3>
+          <div className="grid md:grid-cols-3 gap-4 text-sm">
+            <div className="space-y-2">
+              <p className="text-orange-400 font-medium">Redux Pipeline</p>
+              <ol className="text-slate-400 space-y-1 list-decimal list-inside">
+                <li>Server renders static shell</li>
+                <li>ReduxProvider hydrates</li>
+                <li>Dispatch action → Reducer</li>
+                <li>UI re-renders</li>
+              </ol>
+            </div>
+            <div className="space-y-2">
+              <p className="text-emerald-400 font-medium">Zustand Pipeline</p>
+              <ol className="text-slate-400 space-y-1 list-decimal list-inside">
+                <li>Server fetches data directly</li>
+                <li>Store initializes with data</li>
+                <li>Direct function calls</li>
+                <li>Optimistic UI updates</li>
+              </ol>
+            </div>
+            <div className="space-y-2">
+              <p className="text-blue-400 font-medium">Server Actions</p>
+              <ol className="text-slate-400 space-y-1 list-decimal list-inside">
+                <li>async functions on server</li>
+                <li>ACID transactions</li>
+                <li>revalidatePath() refresh</li>
+                <li>No API layer needed</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <p className="text-center text-slate-600 text-sm mt-12">
+          Built with Next.js 15, React 19, and TypeScript
+        </p>
+      </div>
     </div>
-  );
+  )
 }
