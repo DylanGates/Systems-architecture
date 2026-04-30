@@ -4,6 +4,7 @@
     import ProductCard from '$lib/features/checkout/components/ProductCard.svelte';
     import CartDrawer from '$lib/features/checkout/components/CartDrawer.svelte';
     import SearchBar from '$lib/features/checkout/components/SearchBar.svelte';
+    import PersistenceIndicator from '$lib/features/checkout/components/PersistenceIndicator.svelte';
 
     // Bridge Redux to Svelte 5 Runes
     const cartState = useRedux(store, (state) => state.cart);
@@ -28,7 +29,9 @@
         style: 'currency', 
         currency: 'USD' 
     }));
-    </script>
+
+    const itemCount = $derived(cartState.current.items.reduce((sum, item) => sum + item.quantity, 0));
+</script>
 
     <div class="max-w-6xl mx-auto p-8">
     <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
@@ -71,6 +74,8 @@
         onRemove={(id, v) => dispatch(removeItem({ id, variantId: v }))}
         onUpdateQuantity={(id, q, v) => dispatch(updateQuantity({ id, quantity: q, variantId: v }))}
     />
+
+    <PersistenceIndicator items={cartState.current.items} />
 
     <footer class="mt-20 p-8 bg-gray-50 rounded-2xl border border-gray-200">
         <h3 class="font-bold text-lg mb-2">Redux Analysis:</h3>

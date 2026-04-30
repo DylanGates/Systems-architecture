@@ -1,3 +1,6 @@
+<script lang="ts">
+</script>
+
 <div class="max-w-4xl mx-auto px-8 py-20 text-center">
     <h1 class="text-6xl font-black tracking-tighter text-gray-900 mb-6">
         The State <span class="text-blue-600 italic">Duel</span>

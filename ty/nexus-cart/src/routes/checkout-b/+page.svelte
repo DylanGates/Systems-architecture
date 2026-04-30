@@ -1,8 +1,9 @@
 <script lang="ts">
-    import { cart } from '$lib/features/checkout/stores/cart.svelte';
+    import { cart } from '$lib/features/checkout/stores/cart';
     import ProductCard from '$lib/features/checkout/components/ProductCard.svelte';
     import CartDrawer from '$lib/features/checkout/components/CartDrawer.svelte';
     import SearchBar from '$lib/features/checkout/components/SearchBar.svelte';
+    import PersistenceIndicator from '$lib/features/checkout/components/PersistenceIndicator.svelte';
 
     const allProducts = [
         { id: '1', name: 'Premium Wireless Headphones', price: 29900 },
@@ -60,6 +61,8 @@
         onRemove={(id, v) => cart.removeItem(id, v)}
         onUpdateQuantity={(id, q, v) => cart.updateQuantity(id, q, v)}
     />
+
+    <PersistenceIndicator items={cart.items} />
 
     <footer class="mt-20 p-8 bg-blue-50 rounded-2xl border border-blue-100">
         <h3 class="font-bold text-lg text-blue-900 mb-2">Svelte 5 Runes Analysis:</h3>
