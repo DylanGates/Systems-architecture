@@ -1,20 +1,22 @@
-import { get, readable, type Readable } from 'svelte/store';
-import type { Store, AnyAction } from 'redux';
+import type { Store, UnknownAction } from 'redux';
 
 export function useRedux<TState, TSelected>(
-	reduxStore: Store<TState, AnyAction>,
-	selector: (state: TState) => TSelected
-): Readable<TSelected> {
-	return readable(selector(reduxStore.getState()), (set) => {
-		const unsubscribe = reduxStore.subscribe(() => {
-			set(selector(reduxStore.getState()));
-		});
-		return unsubscribe;
-	});
+    reduxStore: Store<TState, UnknownAction>,
+    selector: (state: TState) => TSelected
+) {
+    let state = $state(selector(reduxStore.getState()));
+
+    reduxStore.subscribe(() => {
+        state = selector(reduxStore.getState());
+    });
+
+    return {
+        get current() { return state; }
+    };
 }
 
-export function useDispatch<TState, TAction extends AnyAction>(
-	reduxStore: Store<TState, TAction>
+export function useDispatch<TState, TAction extends UnknownAction>(
+    reduxStore: Store<TState, TAction>
 ): (action: TAction) => TAction {
-	return (action) => reduxStore.dispatch(action);
+    return (action) => reduxStore.dispatch(action);
 }

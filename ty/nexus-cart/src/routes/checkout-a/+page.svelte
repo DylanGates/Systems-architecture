@@ -4,7 +4,7 @@
     import ProductCard from '$lib/features/checkout/components/ProductCard.svelte';
     import CartDrawer from '$lib/features/checkout/components/CartDrawer.svelte';
 
-    // Bridge Redux to Svelte
+    // Bridge Redux to Svelte 5 Runes
     const cartState = useRedux(store, (state) => state.cart);
     const dispatch = useDispatch(store);
 
@@ -15,13 +15,13 @@
         { id: '4', name: 'Ergonomic Mouse', price: 8000 }
     ];
 
-    const formattedTotal = $derived(($cartState.total / 100).toLocaleString('en-US', { 
+    // Using .current from the new useRedux bridge
+    const formattedTotal = $derived((cartState.current.total / 100).toLocaleString('en-US', { 
         style: 'currency', 
         currency: 'USD' 
     }));
 
-    // Local computed count for the badge (Redux doesn't give us this "for free" in Svelte without another selector)
-    const itemCount = $derived($cartState.items.reduce((sum, item) => sum + item.quantity, 0));
+    const itemCount = $derived(cartState.current.items.reduce((sum, item) => sum + item.quantity, 0));
 </script>
 
 <div class="max-w-6xl mx-auto p-8">
@@ -54,8 +54,8 @@
     </div>
 
     <CartDrawer 
-        isOpen={$cartState.isOpen}
-        items={$cartState.items}
+        isOpen={cartState.current.isOpen}
+        items={cartState.current.items}
         total={formattedTotal}
         onClose={() => dispatch(closeCart())}
         onRemove={(id, v) => dispatch(removeItem({ id, variantId: v }))}
@@ -65,10 +65,10 @@
     <footer class="mt-20 p-8 bg-gray-50 rounded-2xl border border-gray-200">
         <h3 class="font-bold text-lg mb-2">Redux Analysis:</h3>
         <ul class="list-disc list-inside space-y-2 text-gray-700">
-            <li>Requires a <code class="bg-gray-200 px-1 rounded text-sm">svelteRedux.ts</code> bridge to work.</li>
+            <li>Refactored to use <strong>Svelte 5 Runes</strong> in the Redux bridge.</li>
             <li>Logic is decoupled but requires manual dispatching for every action.</li>
-            <li>No fine-grained reactivity out of the box (the whole <code class="bg-gray-200 px-1 rounded text-sm">$cartState</code> object updates).</li>
-            <li>Familiar to React devs, but feels "heavy" in a Svelte app.</li>
+            <li>Now uses <code class="bg-gray-200 px-1 rounded text-sm">cartState.current</code> instead of Svelte 4 auto-subscriptions.</li>
+            <li>Familiar to React devs, but highlights the "manual" nature of external state.</li>
         </ul>
     </footer>
 </div>
