@@ -2,17 +2,25 @@
     import { cart } from '$lib/features/checkout/stores/cart.svelte';
     import ProductCard from '$lib/features/checkout/components/ProductCard.svelte';
     import CartDrawer from '$lib/features/checkout/components/CartDrawer.svelte';
+    import SearchBar from '$lib/features/checkout/components/SearchBar.svelte';
 
-    const products = [
+    const allProducts = [
         { id: '1', name: 'Premium Wireless Headphones', price: 29900 },
         { id: '2', name: 'Mechanical Keyboard', price: 15000 },
         { id: '3', name: 'Ultra-wide Monitor', price: 49900 },
         { id: '4', name: 'Ergonomic Mouse', price: 8000 }
     ];
+
+    let searchQuery = $state("");
+    const filteredProducts = $derived(
+        searchQuery 
+            ? allProducts.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()))
+            : allProducts
+    );
 </script>
 
 <div class="max-w-6xl mx-auto p-8">
-    <header class="flex justify-between items-center mb-12">
+    <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
         <div>
             <h1 class="text-4xl font-extrabold text-blue-600 tracking-tight">Version B: Svelte 5 Runes</h1>
             <p class="text-gray-500 mt-2">Native "Signal-like" reactivity. No boilerplate, no selectors, just pure JS objects.</p>
@@ -31,8 +39,12 @@
         </button>
     </header>
 
+    <div class="mb-12">
+        <SearchBar onSearch={(q) => searchQuery = q} />
+    </div>
+
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {#each products as product}
+        {#each filteredProducts as product (product.id)}
             <ProductCard 
                 {product} 
                 onAdd={(p) => cart.addItem(p)} 
